@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-MCP (Model Context Protocol) server for the Fakturia billing/subscription management API. Integrates Fakturia with internal edjufy systems. Follows patterns from the edjufy-support MCP in the edjufy-backend repo.
+MCP (Model Context Protocol) server for the Fakturia billing/subscription management API.
 
 ## Key Resources
 

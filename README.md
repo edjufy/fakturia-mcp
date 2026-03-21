@@ -1,4 +1,4 @@
-# edjufy Fakturia API MCP
+# Fakturia API MCP
 
 MCP (Model Context Protocol) server for the [Fakturia](https://www.fakturia.de) billing and subscription management API. Exposes all Fakturia REST API endpoints as MCP tools for use with Claude Code and other MCP-compatible clients.
 
