@@ -35,24 +35,12 @@ All tools include comprehensive descriptions and parameter documentation, making
 
 ### Prerequisites
 
-- Node.js 24+ (see `.nvmrc`)
-- pnpm
-- A Fakturia account with API access enabled
+- Node.js 24+
+- A Fakturia account with API access enabled ([how to get an API key](#getting-an-api-key))
 
-### Installation
-
-```bash
-git clone https://github.com/edjufy/fakturia-mcp.git
-cd fakturia-mcp
-pnpm install
-pnpm bundle
-```
-
-### Claude Code Setup
+### Usage with Claude Code
 
 Add the following to your project's `.mcp.json` or `~/.claude/.mcp.json` for global access:
-
-**Via npm (recommended):**
 
 ```json
 {
@@ -69,24 +57,15 @@ Add the following to your project's `.mcp.json` or `~/.claude/.mcp.json` for glo
 }
 ```
 
-**From local clone:**
+Replace `<your-api-key>` with your Fakturia API key. Use `https://api.fakturia.de` for production.
 
-```json
-{
-  "mcpServers": {
-    "fakturia": {
-      "command": "node",
-      "args": ["<path-to-repo>/bundle/fakturia-mcp.mjs"],
-      "env": {
-        "FAKTURIA_API_HOST": "https://api.sandbox.fakturia.de",
-        "FAKTURIA_API_KEY": "<your-api-key>"
-      }
-    }
-  }
-}
+### Usage with other MCP clients
+
+This server communicates over stdio. Run it with the required environment variables:
+
+```bash
+FAKTURIA_API_HOST=https://api.sandbox.fakturia.de FAKTURIA_API_KEY=<your-api-key> npx -y @edjufy/fakturia-mcp
 ```
-
-Replace `<your-api-key>` with your Fakturia API key. For the local clone variant, replace `<path-to-repo>` with the absolute path to the repository.
 
 ### Environment Variables
 
@@ -121,10 +100,13 @@ For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wik
 ## Development
 
 ```bash
+git clone https://github.com/edjufy/fakturia-mcp.git
+cd fakturia-mcp
 pnpm install          # Install dependencies
 pnpm build            # Compile TypeScript to dist/
 pnpm bundle           # Compile + bundle to bundle/fakturia-mcp.mjs
 pnpm start            # Run from compiled dist/
+pnpm release          # Create a new release (via release-it)
 ```
 
 ## Links
@@ -134,6 +116,10 @@ pnpm start            # Run from compiled dist/
 - [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/)
 - [OpenAPI Spec](docs/api/fakturia-openapi.json) (OpenAPI 3.0.1)
 - [Model Context Protocol](https://modelcontextprotocol.io/)
+
+## Built by
+
+[edjufy Software GmbH](https://www.edjufy.com) — building digital solutions for education. Find more of our open-source work on [GitHub](https://github.com/edjufy).
 
 ## License
 
