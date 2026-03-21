@@ -15,8 +15,7 @@
     "assets": ["bundle/fakturia-mcp.mjs"]
   },
   "npm": {
-    "publish": true,
-    "publishArgs": ["--provenance"]
+    "publish": false
   },
   "hooks": {
     "before:init": "pnpm build",
