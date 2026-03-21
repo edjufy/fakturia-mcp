@@ -10,8 +10,6 @@
   "github": {
     "release": true,
     "releaseName": "v${version}",
-    "releaseNotes": null,
-    "autoGenerate": true,
     "assets": ["bundle/fakturia-mcp.mjs"]
   },
   "npm": {
@@ -19,6 +17,6 @@
   },
   "hooks": {
     "before:init": "pnpm build",
-    "after:bump": "pnpm bundle"
+    "after:bump": "pnpm bundle && git add bundle/fakturia-mcp.mjs"
   }
 }
