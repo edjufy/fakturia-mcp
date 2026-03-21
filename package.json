@@ -57,6 +57,9 @@
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild"
-    ]
+    ],
+    "overrides": {
+      "undici": ">=7.0.0"
+    }
   }
 }
