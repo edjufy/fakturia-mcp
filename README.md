@@ -11,21 +11,23 @@ MCP (Model Context Protocol) server for the [Fakturia](https://www.fakturia.de) 
 
 ## API Hosts
 
-| Environment | Host |
-|-------------|------|
-| Production  | `https://api.fakturia.de` |
-| Sandbox     | `https://sandbox.fakturia.de` |
+| Environment | API Host | Backoffice |
+|-------------|----------|------------|
+| Production  | `https://api.fakturia.de` | [backoffice.fakturia.de](https://backoffice.fakturia.de) |
+| Sandbox     | `https://api.sandbox.fakturia.de` | [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) |
+
+API documentation is available at `/documentation/` on each API host (e.g. `https://api.fakturia.de/documentation/`).
 
 ## Getting an API Key
 
-1. Log in to your Fakturia account at [app.fakturia.de](https://app.fakturia.de)
-2. Navigate to **Settings > API** in the backend
-3. Make sure your Fakturia plan includes API access
-4. Activate the API for at least one project
+1. Log in to the Fakturia backoffice ([backoffice.fakturia.de](https://backoffice.fakturia.de) or [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) for sandbox)
+2. Make sure your Fakturia plan includes API access
+3. Navigate to your project settings and configure the API interface (*API-Schnittstelle konfigurieren*)
+4. Activate the API for the project
 5. Generate an API key
-6. Add your client's IP address to the IP whitelist for the project
+6. Configure the IP whitelist for the project (add your client's IP address, or leave empty to allow all)
 
-For more details, see the [Fakturia API documentation](https://api.fakturia.de/documentation/) and the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/).
+For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/).
 
 ## Prerequisites
 
@@ -50,7 +52,7 @@ Add the following to your `.mcp.json` (project-level or `~/.claude/.mcp.json` fo
       "command": "node",
       "args": ["<path-to-repo>/bundle/fakturia-mcp.mjs"],
       "env": {
-        "FAKTURIA_API_HOST": "https://sandbox.fakturia.de",
+        "FAKTURIA_API_HOST": "https://api.sandbox.fakturia.de",
         "FAKTURIA_API_KEY": "<your-api-key>"
       }
     }
@@ -64,7 +66,7 @@ Replace `<path-to-repo>` with the absolute path to this repository and `<your-ap
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `FAKTURIA_API_HOST` | Yes | API base URL (`https://api.fakturia.de` or `https://sandbox.fakturia.de`) |
+| `FAKTURIA_API_HOST` | Yes | API base URL (`https://api.fakturia.de` or `https://api.sandbox.fakturia.de`) |
 | `FAKTURIA_API_KEY` | Yes | Your Fakturia API key |
 | `FAKTURIA_API_INSECURE` | No | Set to `1` to disable TLS certificate validation (local dev only) |
 
