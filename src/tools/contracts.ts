@@ -262,7 +262,7 @@ export function registerContractTools(server: McpServer, client: FakturiaApiClie
                 .optional()
                 .describe('Array of item numbers to remove from the contract.'),
             itemsToAdd: z
-                .array(z.object({}).passthrough())
+                .array(z.looseObject({}))
                 .optional()
                 .describe('Array of item objects to add to the contract. Each object describes a subscription item.'),
             hintTextCustomer: z
