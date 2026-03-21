@@ -5,7 +5,7 @@
     "tagAnnotation": "Release v${version}",
     "requireBranch": "main",
     "requireCleanWorkingDir": true,
-    "changelog": "git log --pretty=format:'* %s (%h)' ${latestTag}...HEAD"
+    "changelog": "git log --pretty=format:'* %s (%h)' $(git describe --tags --abbrev=0 2>/dev/null || git rev-list --max-parents=0 HEAD)...HEAD"
   },
   "github": {
     "release": true,
