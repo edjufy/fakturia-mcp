@@ -31,7 +31,7 @@ For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wik
 
 ## Prerequisites
 
-- Node.js 22+ (see `.nvmrc`)
+- Node.js 24+ (see `.nvmrc`)
 - pnpm
 
 ## Setup

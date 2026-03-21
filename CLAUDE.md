@@ -24,7 +24,7 @@ MCP (Model Context Protocol) server for the Fakturia billing/subscription manage
 
 ## Build & Run
 
-- **Node version**: 22 (see `.nvmrc`)
+- **Node version**: 24 (see `.nvmrc`)
 - **Package manager**: pnpm
 - `pnpm build` — compile TypeScript to `dist/`
 - `pnpm bundle` — compile + bundle to `bundle/fakturia-mcp.mjs`
