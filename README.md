@@ -1,4 +1,14 @@
+<p align="center">
+  <img src=".github/social-preview.png" alt="Fakturia MCP - Connect AI to Billing" width="640" />
+</p>
+
 # Fakturia API MCP
+
+[![npm version](https://img.shields.io/npm/v/@edjufy/fakturia-mcp)](https://www.npmjs.com/package/@edjufy/fakturia-mcp)
+[![license](https://img.shields.io/npm/l/@edjufy/fakturia-mcp)](LICENSE)
+[![node](https://img.shields.io/node/v/@edjufy/fakturia-mcp)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![MCP Tools](https://img.shields.io/badge/MCP_Tools-123-brightgreen)](https://modelcontextprotocol.io/)
 
 An unofficial [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that provides full access to the [Fakturia](https://www.fakturia.de) billing and subscription management API. Connect your AI assistant to Fakturia and manage customers, contracts, invoices, subscriptions, and more through natural language.
 
