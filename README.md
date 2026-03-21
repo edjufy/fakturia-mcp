@@ -97,6 +97,8 @@ API documentation is available at `/documentation/` on each host (e.g. [api.fakt
 
 For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/).
 
+> **⚠️ Warning:** If your API key has write access, the MCP server can perform actions that **create, modify, or permanently delete data** in your Fakturia account (e.g. cancelling contracts, paying invoices, deleting customers). This is especially risky when used with AI assistants that may take actions autonomously. Consider using a **read-only API key** to prevent unintended changes — you can configure this in your Fakturia project settings under the API configuration.
+
 ## Development
 
 ```bash
