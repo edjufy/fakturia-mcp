@@ -1,49 +1,75 @@
 # Fakturia API MCP
 
-MCP (Model Context Protocol) server for the [Fakturia](https://www.fakturia.de) billing and subscription management API. Exposes all Fakturia REST API endpoints as MCP tools for use with Claude Code and other MCP-compatible clients.
+An unofficial [MCP (Model Context Protocol)](https://modelcontextprotocol.io/) server that provides full access to the [Fakturia](https://www.fakturia.de) billing and subscription management API. Connect your AI assistant to Fakturia and manage customers, contracts, invoices, subscriptions, and more through natural language.
 
-## Features
+> **Disclaimer:** This is an unofficial, community-built project. It is not affiliated with, endorsed by, or supported by [Luminea IT Services GmbH](https://www.fakturia.de/impressum), the company behind Fakturia. "Fakturia" is a product of Luminea IT Services GmbH. The included OpenAPI spec in `docs/api/` was obtained from Fakturia's public API documentation endpoint.
 
-- **123 tools** covering all Fakturia API endpoints across 14 domains
-- Domains: Customers, Contracts, Invoices, Items, Orders, Accounts, Subscriptions, Credit Notes, Webhooks, Reports, Activities, User Logins, Discounts/Coupons, Projects
-- Full CRUD operations, contract lifecycle management, billing, reporting, and more
-- Comprehensive tool descriptions and parameter documentation via Zod schemas
+## What is this?
 
-## API Hosts
+This MCP server wraps the entire Fakturia REST API and exposes every endpoint as an MCP tool. This means any MCP-compatible AI client (such as [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [Claude Desktop](https://claude.ai/download), or other MCP clients) can interact with your Fakturia account directly — creating customers, managing subscriptions, generating invoices, pulling reports, and more.
 
-| Environment | API Host | Backoffice |
-|-------------|----------|------------|
-| Production  | `https://api.fakturia.de` | [backoffice.fakturia.de](https://backoffice.fakturia.de) |
-| Sandbox     | `https://api.sandbox.fakturia.de` | [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) |
+## Available Tools
 
-API documentation is available at `/documentation/` on each API host (e.g. `https://api.fakturia.de/documentation/`).
+**123 tools** across 14 API domains:
 
-## Getting an API Key
+| Domain | Tools | Examples |
+|--------|-------|---------|
+| **Customers** | 14 | Create, update, search customers; manage SEPA mandates and custom fields |
+| **Contracts** | 32 | Full lifecycle: create, activate, terminate, upgrade; manage discounts, attachments, commission rules |
+| **Invoices** | 10 | List, retrieve, pay, cancel, reopen, rebill invoices; download PDFs |
+| **Subscriptions** | 9 | Manage subscription items, custom prices, price calculations |
+| **Items** | 9 | CRUD for billable items/products; manage prices and categories |
+| **Orders** | 7 | Process signup page orders; create customers/contracts from orders |
+| **Accounts** | 7 | Manage billing accounts, transactions, and customer assignments |
+| **Reports** | 7 | Generate customer, contract, invoice, and MRR reports; download exports |
+| **Credit Notes** | 6 | Retrieve credit notes and corrections; download PDFs |
+| **Discounts/Coupons** | 6 | Create discount/coupon configurations; validate and redeem coupon codes |
+| **User Logins** | 6 | Manage customer center logins: create, activate, lock, password reset, SSO tokens |
+| **Activities** | 4 | Track billable activities on contracts |
+| **Webhooks** | 4 | Configure and manage webhook notifications |
+| **Projects** | 2 | List projects and their contracts |
 
-1. Log in to the Fakturia backoffice ([backoffice.fakturia.de](https://backoffice.fakturia.de) or [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) for sandbox)
-2. Make sure your Fakturia plan includes API access
-3. Navigate to your project settings and configure the API interface (*API-Schnittstelle konfigurieren*)
-4. Activate the API for the project
-5. Generate an API key
-6. Configure the IP whitelist for the project (add your client's IP address, or leave empty to allow all)
+All tools include comprehensive descriptions and parameter documentation, making them easy to discover and use from any MCP client.
 
-For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/).
+## Quick Start
 
-## Prerequisites
+### Prerequisites
 
 - Node.js 24+ (see `.nvmrc`)
 - pnpm
+- A Fakturia account with API access enabled
 
-## Setup
+### Installation
 
 ```bash
+git clone https://github.com/edjufy/fakturia-mcp.git
+cd fakturia-mcp
 pnpm install
 pnpm bundle
 ```
 
-## Claude Code Setup
+### Claude Code Setup
 
-Add the following to your `.mcp.json` (project-level or `~/.claude/.mcp.json` for global):
+Add the following to your project's `.mcp.json` or `~/.claude/.mcp.json` for global access:
+
+**Via npm (recommended):**
+
+```json
+{
+  "mcpServers": {
+    "fakturia": {
+      "command": "npx",
+      "args": ["-y", "@edjufy/fakturia-mcp"],
+      "env": {
+        "FAKTURIA_API_HOST": "https://api.sandbox.fakturia.de",
+        "FAKTURIA_API_KEY": "<your-api-key>"
+      }
+    }
+  }
+}
+```
+
+**From local clone:**
 
 ```json
 {
@@ -60,17 +86,55 @@ Add the following to your `.mcp.json` (project-level or `~/.claude/.mcp.json` fo
 }
 ```
 
-Replace `<path-to-repo>` with the absolute path to this repository and `<your-api-key>` with your Fakturia API key.
+Replace `<your-api-key>` with your Fakturia API key. For the local clone variant, replace `<path-to-repo>` with the absolute path to the repository.
 
 ### Environment Variables
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `FAKTURIA_API_HOST` | Yes | API base URL (`https://api.fakturia.de` or `https://api.sandbox.fakturia.de`) |
-| `FAKTURIA_API_KEY` | Yes | Your Fakturia API key |
+| `FAKTURIA_API_HOST` | Yes | API base URL (see [API Hosts](#api-hosts)) |
+| `FAKTURIA_API_KEY` | Yes | Your Fakturia API key (see [Getting an API Key](#getting-an-api-key)) |
 | `FAKTURIA_API_INSECURE` | No | Set to `1` to disable TLS certificate validation (local dev only) |
 
-## API Reference
+## API Hosts
 
+| Environment | API Host | Backoffice |
+|-------------|----------|------------|
+| Production  | `https://api.fakturia.de` | [backoffice.fakturia.de](https://backoffice.fakturia.de) |
+| Sandbox     | `https://api.sandbox.fakturia.de` | [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) |
+
+API documentation is available at `/documentation/` on each host (e.g. [api.fakturia.de/documentation](https://api.fakturia.de/documentation/)).
+
+> **Tip:** Use the sandbox environment for development and testing. It behaves identically to production but won't affect real data.
+
+## Getting an API Key
+
+1. Log in to the Fakturia backoffice ([backoffice.fakturia.de](https://backoffice.fakturia.de) or [backoffice.sandbox.fakturia.de](https://backoffice.sandbox.fakturia.de) for sandbox)
+2. Make sure your Fakturia plan includes API access
+3. Navigate to your project settings and configure the API interface (*API-Schnittstelle konfigurieren*)
+4. Activate the API for the project
+5. Generate an API key
+6. Configure the IP whitelist for the project (add your client's IP address, or leave empty to allow all)
+
+For more details, see the [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/).
+
+## Development
+
+```bash
+pnpm install          # Install dependencies
+pnpm build            # Compile TypeScript to dist/
+pnpm bundle           # Compile + bundle to bundle/fakturia-mcp.mjs
+pnpm start            # Run from compiled dist/
+```
+
+## Links
+
+- [Fakturia Website](https://www.fakturia.de)
 - [Fakturia API Documentation](https://api.fakturia.de/documentation/)
+- [Fakturia Wiki: REST API](https://wiki.fakturia.de/wiki/REST%20API/)
 - [OpenAPI Spec](docs/api/fakturia-openapi.json) (OpenAPI 3.0.1)
+- [Model Context Protocol](https://modelcontextprotocol.io/)
+
+## License
+
+[MIT](LICENSE)

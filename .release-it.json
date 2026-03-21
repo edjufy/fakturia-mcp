@@ -1,0 +1,25 @@
+{
+  "git": {
+    "commitMessage": "release: v${version}",
+    "tagName": "v${version}",
+    "tagAnnotation": "Release v${version}",
+    "requireBranch": "main",
+    "requireCleanWorkingDir": true,
+    "changelog": "git log --pretty=format:'* %s (%h)' ${latestTag}...HEAD"
+  },
+  "github": {
+    "release": true,
+    "releaseName": "v${version}",
+    "releaseNotes": null,
+    "autoGenerate": true,
+    "assets": ["bundle/fakturia-mcp.mjs"]
+  },
+  "npm": {
+    "publish": true,
+    "publishArgs": ["--provenance"]
+  },
+  "hooks": {
+    "before:init": "pnpm build",
+    "after:bump": "pnpm bundle"
+  }
+}
