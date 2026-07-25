@@ -59,17 +59,26 @@ export function registerDiscountTools(server: McpServer, client: FakturiaApiClie
                 .optional()
                 .describe('Whether this discount applies to one-time items on the contract.'),
             items: z
-                .array(z.string())
+                .array(
+                    z
+                        .object({
+                            itemNumber: z
+                                .string()
+                                .describe('Item number (SKU). For creating a discount config, only itemNumber is required.'),
+                        })
+                        .passthrough(),
+                )
                 .optional()
-                .describe('List of specific item numbers (SKUs) this discount applies to. Only relevant when useItems is true.'),
+                .describe('Items this discount applies to (only relevant when useItems is true). Each entry needs at least an itemNumber, e.g. [{ "itemNumber": "wpd-basis-annual" }].'),
             useItems: z
                 .boolean()
                 .optional()
                 .describe('Whether to restrict this discount to only the items specified in the items list. If false, the discount applies based on the applyRecurrItems and applyOneTimeItems flags instead.'),
         },
-        async ({ projectName, ...body }) => {
+        async ({ projectName, ...rest }) => {
             try {
                 const params = buildParams({ projectName });
+                const body = { projectName, ...rest };
                 const data = await client.post('/DiscountConfigs', body, params);
                 return jsonResult(data);
             } catch (err) {
@@ -133,10 +142,24 @@ export function registerDiscountTools(server: McpServer, client: FakturiaApiClie
                 .boolean()
                 .optional()
                 .describe('Whether coupon codes generated from this configuration can only be redeemed once. If true, a code becomes invalid after its first redemption.'),
+            couponCodes: z
+                .array(
+                    z.object({
+                        code: z
+                            .string()
+                            .describe('The coupon code string, e.g. "SHIFT26".'),
+                        status: z
+                            .enum(['CREATED', 'RESERVED', 'REDEEMED'])
+                            .optional(),
+                    }),
+                )
+                .optional()
+                .describe('Coupon codes to create for this configuration (unique). Each code inherits the config settings, e.g. [{ "code": "SHIFT26" }].'),
         },
-        async ({ projectName, ...body }) => {
+        async ({ projectName, ...rest }) => {
             try {
                 const params = buildParams({ projectName });
+                const body = { projectName, ...rest };
                 const data = await client.post('/CouponConfigs', body, params);
                 return jsonResult(data);
             } catch (err) {
