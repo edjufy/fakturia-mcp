@@ -32016,11 +32016,14 @@ function registerDiscountTools(server, client) {
     validityUnit: external_exports3.string().optional().describe('Time unit for the validity period (e.g. "month", "year", "day"). Used together with validityPeriod.'),
     applyRecurrItems: external_exports3.boolean().optional().describe("Whether this discount applies to recurring (subscription) items on the contract."),
     applyOneTimeItems: external_exports3.boolean().optional().describe("Whether this discount applies to one-time items on the contract."),
-    items: external_exports3.array(external_exports3.string()).optional().describe("List of specific item numbers (SKUs) this discount applies to. Only relevant when useItems is true."),
+    items: external_exports3.array(external_exports3.object({
+      itemNumber: external_exports3.string().describe("Item number (SKU). For creating a discount config, only itemNumber is required.")
+    }).passthrough()).optional().describe('Items this discount applies to (only relevant when useItems is true). Each entry needs at least an itemNumber, e.g. [{ "itemNumber": "wpd-basis-annual" }].'),
     useItems: external_exports3.boolean().optional().describe("Whether to restrict this discount to only the items specified in the items list. If false, the discount applies based on the applyRecurrItems and applyOneTimeItems flags instead.")
-  }, async ({ projectName, ...body }) => {
+  }, async ({ projectName, ...rest }) => {
     try {
       const params = buildParams({ projectName });
+      const body = { projectName, ...rest };
       const data = await client.post("/DiscountConfigs", body, params);
       return jsonResult(data);
     } catch (err) {
@@ -32044,10 +32047,15 @@ function registerDiscountTools(server, client) {
     discountConfigName: external_exports3.string().optional().describe("Name of the discount configuration to link to this coupon. When a coupon code is redeemed, the linked discount configuration determines the discount percentage and applicability rules."),
     startCredits: external_exports3.number().optional().describe("Initial credit amount granted when a coupon code from this configuration is redeemed. Used for credit-based coupons rather than percentage discounts."),
     startCreditsCurrency: external_exports3.string().optional().describe('Currency code (ISO 4217, e.g. "EUR", "USD") for the startCredits amount.'),
-    oneTimeUse: external_exports3.boolean().optional().describe("Whether coupon codes generated from this configuration can only be redeemed once. If true, a code becomes invalid after its first redemption.")
-  }, async ({ projectName, ...body }) => {
+    oneTimeUse: external_exports3.boolean().optional().describe("Whether coupon codes generated from this configuration can only be redeemed once. If true, a code becomes invalid after its first redemption."),
+    couponCodes: external_exports3.array(external_exports3.object({
+      code: external_exports3.string().describe('The coupon code string, e.g. "SHIFT26".'),
+      status: external_exports3.enum(["CREATED", "RESERVED", "REDEEMED"]).optional()
+    })).optional().describe('Coupon codes to create for this configuration (unique). Each code inherits the config settings, e.g. [{ "code": "SHIFT26" }].')
+  }, async ({ projectName, ...rest }) => {
     try {
       const params = buildParams({ projectName });
+      const body = { projectName, ...rest };
       const data = await client.post("/CouponConfigs", body, params);
       return jsonResult(data);
     } catch (err) {
